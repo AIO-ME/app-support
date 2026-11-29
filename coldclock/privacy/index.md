@@ -29,6 +29,8 @@ When a product is not available from your saved details or a fresh local cache, 
 
 If the result is missing or incomplete, ColdClock can send the barcode to the **ColdClock product service**, which requests additional information from **USDA FoodData Central**. This service forwards the product query using its own credentials; it does not forward your IP address, food library or storage-check answers to USDA. Its HTTPS infrastructure uses **Tailscale** and processes connection metadata to deliver the request.
 
+The ColdClock product service also uses a shared memory cache of up to 500 public product records to avoid repeating the same USDA lookup. These records contain product details and barcodes, without a user or device identifier. They are reused for up to one hour, replaced as new records are added and cleared when the service restarts. The one-hour period is a freshness limit, rather than an automatic deletion date.
+
 These services process requests to identify products and operate, secure and troubleshoot their services. Open Food Facts also describes technical analysis and popularity measurement in its privacy policy. Such processing can include keeping request and connection logs. ColdClock does not include advertising or a behavioral analytics SDK, and does not use these requests for targeted advertising.
 
 Relevant policies:
