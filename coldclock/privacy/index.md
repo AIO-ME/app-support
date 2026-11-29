@@ -60,7 +60,7 @@ You can use manual food entry and saved outage guidance without an online produc
 
 Where European data-protection law applies, the legal bases for our processing are providing the service you request and our legitimate interests in service security and answering support requests. Camera access is controlled through your device permission settings.
 
-Depending on the law that applies to you, you may request access, correction, deletion, restriction, objection or portability of personal data we hold about you. Contact **Tony Latree** at [tony.latree@gmail.com](mailto:tony.latree@gmail.com?subject=ColdClock%20privacy). You may also complain to your local data-protection authority, including the [CNIL in France](https://www.cnil.fr/en/complaints).
+Depending on the law that applies to you, you may request access, correction, deletion, restriction, objection or portability of personal data we hold about you. Contact **Tony Latree** at [tony.latree@gmail.com](mailto:tony.latree@gmail.com?subject=ColdClock%20privacy). You may also complain to your local data-protection authority, including the [CNIL in France](https://www.cnil.fr/fr/plaintes).
 
 The external services listed above may process information outside your country, including in the United States. Their policies describe their processing locations and applicable transfer protections. Contact us for questions about the recipients involved in a ColdClock request.
 
