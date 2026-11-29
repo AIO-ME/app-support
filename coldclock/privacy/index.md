@@ -27,7 +27,7 @@ You can enter a barcode or add food manually without camera access. Camera permi
 
 When a product is not available from your saved details or a fresh local cache, ColdClock requests information from **Open Food Facts**. The request includes the barcode and an app-identification header. Like other HTTPS requests, it exposes your IP address and normal connection metadata to the receiving service.
 
-If the result is missing or incomplete, ColdClock can send the barcode to the **ColdClock product service**, which requests additional information from **USDA FoodData Central**. This service forwards the product query using its own credentials; it does not forward your IP address, food library or storage-check answers to USDA. Its HTTPS infrastructure uses **Tailscale** and processes connection metadata to deliver the request.
+If the result is missing or incomplete, ColdClock can send the barcode to the **ColdClock product service**, which requests additional information from **USDA FoodData Central**. This service forwards the product query using its own credentials; it does not forward your IP address, food library or storage-check answers to USDA. The service is hosted on **Railway**, whose HTTPS infrastructure processes the barcode request and connection metadata to deliver, secure and troubleshoot the service. Earlier installed builds may still use our previous HTTPS entry point through **Tailscale** while they are updated.
 
 The ColdClock product service also uses a shared memory cache of up to 500 public product records to avoid repeating the same USDA lookup. These records contain product details and barcodes, without a user or device identifier. They are reused for up to one hour, replaced as new records are added and cleared when the service restarts. The one-hour period is a freshness limit, rather than an automatic deletion date.
 
@@ -37,13 +37,14 @@ Relevant policies:
 
 - [Open Food Facts privacy policy](https://world.openfoodfacts.org/privacy)
 - [USDA privacy policy](https://www.usda.gov/privacy-policy)
+- [Railway privacy policy](https://railway.com/legal/privacy)
 - [Tailscale privacy policy](https://tailscale.com/privacy-policy)
 
 ## Retention and deletion
 
 - **Local app data:** food records and outage information remain in the app's local storage until that storage is removed. Marking a package as consumed, discarded or removed, or removing it from an outage, can retain its history. A migration backup of earlier local records may also remain in the database.
 - **Product cache:** older entries are replaced as new products are cached, subject to the 100-record limit. Refreshing a product updates its cached record.
-- **Product-service logs:** the ColdClock product handler does not write a per-user search history or maintain a server-side copy of your library. External providers and network infrastructure may retain technical logs under their own policies. Open Food Facts currently lists a three-year period for visitor IP/log data in its general privacy policy; provider-specific policies govern the requests they receive.
+- **Product-service logs:** the ColdClock product handler does not write a per-user search history or maintain a server-side copy of your library. Railway's technical HTTP logs can include the barcode in the request path, IP address, time, response status and client software information. External providers and network infrastructure may retain technical logs under their own policies. Open Food Facts currently lists a three-year period for visitor IP/log data in its general privacy policy; provider-specific policies govern the requests they receive.
 - **Support correspondence:** if you contact us, we receive your email address, message and any attachments you choose to send. We use them to answer and follow up on your request, and retain them for that purpose and any applicable legal obligations. The support mailbox uses Gmail, subject to [Google's privacy policy](https://policies.google.com/privacy).
 
 To remove ColdClock's on-device data on iPhone, choose **Delete App** in iOS Settings. **Offload App** preserves app data. Device backups may retain an older copy and a later restore may bring it back; manage those backups through your Apple settings. We cannot remotely read or erase the local database on your phone.
